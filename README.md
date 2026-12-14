@@ -1,12 +1,20 @@
 # NEXUS-3588 — 12GB RK3588 Multi-RF Edge AI & Software-Defined Wireless SBC
 
 [![KiCad 10](https://img.shields.io/badge/KiCad-10.0-blue.svg)](https://kicad.org)
-[![Atopile](https://img.shields.io/badge/Atopile-0.12-green.svg)](https://atopile.io)
+[![Revision](https://img.shields.io/badge/Hardware-Rev%202.0-purple.svg)]()
 [![Stackup](https://img.shields.io/badge/Stackup-4--Layer%20ENIG-teal.svg)]()
-[![Routing](https://img.shields.io/badge/Routing-100%25%20(234%20Nets)-brightgreen.svg)]()
-[![DRC](https://img.shields.io/badge/DRC-0%20Errors%20%7C%200%20Unconnected-success.svg)]()
+[![Routing](https://img.shields.io/badge/Routing-100%25%20(257%20Nets)-brightgreen.svg)]()
+[![DRC](https://img.shields.io/badge/DRC%2FERC-0%20Errors%20%7C%2035%2F35%20Diff--Pairs-success.svg)]()
 
-**NEXUS-3588** is a custom 4-layer Single-Board Computer ($146.0\,\text{mm} \times 100.0\,\text{mm}$) built around a **2.4 GHz Octa-Core Rockchip RK3588 + 12GB Dual-Channel LPDDR5** compute core, integrating high-speed PCIe 3.0 / camera expansion, **80-pin dual GPIO headers**, **Wi-Fi 6E + Bluetooth 5.3**, **dual active 13.56 MHz NFC + 125 kHz LF RFID**, and a **4-port SMA RF bulkhead subsystem** routed from an **M.2 Key-B 5G NR / 4G LTE WWAN modem** with hardware wideband RF switching into **433 MHz ISM (`SX1262` LoRa + `CC1101` Sub-GHz OOK/FSK)**.
+**NEXUS-3588 (Rev 2.0)** is a custom 4-layer Single-Board Computer (`146.0 mm × 100.0 mm`, 133 components, 993 copper pads, 257 nets) built around a **2.4 GHz Octa-Core Rockchip RK3588 + 12GB Dual-Channel LPDDR5** compute core, integrating high-speed PCIe 3.0 / camera expansion, **80-pin dual GPIO headers**, **Wi-Fi 6E + Bluetooth 5.3**, **dual active 13.56 MHz NFC + 125 kHz LF RFID**, and a **4-port SMA RF bulkhead subsystem** routed from an **M.2 Key-B 5G NR / 4G LTE WWAN modem** with hardware wideband RF switching into **433 MHz ISM (`SX1262` LoRa + `CC1101` Sub-GHz OOK/FSK)**.
+
+### ✨ Rev 2.0 Production Hardware Upgrades (All Verified 0 ERC / 0 DRC)
+- **Dedicated 3.3V @ 4A Synchronous Buck (`U_B33`, `L_B33`, `C_B33B`, `R_F331/2`, `C_O33A/B`):** Powers `V3P3` directly from `V5` with full high-current headroom for NVMe SSDs, `AP6275P` Wi-Fi 6E, and 433 MHz RF transceivers.
+- **3× RF Crystal Oscillators & SX1262 Power Network:** `Y_LORA` (32 MHz TCXO/XTAL + `L_LDCC` 15 µH DC-DC buck + `C_LPA1/2` PA decoupling + `R_LDIO2`), `Y_CC` (26 MHz XTAL), and `Y_NFC` (27.12 MHz XTAL on `U_NFC.28/29`) — **0 floating ERC nets**.
+- **18× Inline High-Speed AC-Coupling Capacitors:** `220 nF` series caps on all PCIe TX lanes (`NVME_TX0..3`, `CAMP_TX`, `P1_TX`, `WIFI_TX`) and `100 nF` series caps on USB 3.0 SuperSpeed TX (`USB1_SSTX`, `USB2_SSTX`).
+- **35 / 35 Length-Matched Differential Pairs:** All 35 PCIe 3.0, HDMI 2.1, USB 3.0/2.0, and MIPI CSI-2 pairs serpentine-tuned to **`<= 0.15 mm`** intra-pair skew (worst-case **`0.109 mm`**).
+- **50Ω Controlled-Impedance RF Microstrips:** All 36 `F.Cu` RF feedlines (`ANT0..3`, `SMA1..4`, `WIFI_ANT0/1`) widened to exact **`0.35 mm`** (50Ω on JLCPCB `JLC04161H-7628`) with 13 coplanar `GND` stitching vias.
+- **7× ESD TVS Protection Arrays + 12× I2C 4.7 kΩ Pull-Ups + NFC Spiral Return (`NT_NFC`):** Full IEC 61000-4-2 ESD protection on USB-C, USB 3.0 ×2, HDMI 2.1, microSD, and Nano-SIM; pull-ups on all 6 I2C buses; `B.Cu` `NetTie-2` closing the 4-turn NFC planar spiral antenna.
 
 ---
 
@@ -23,7 +31,7 @@
 | **4× SMA Switchable Cellular / 433 MHz Matrix** | **M.2 Key-B (`J_M2B`) + `PE42422` (`U_SW3/4`) + `SX1262` (`U_LORA`) + `CC1101` (`U_CC`)** | 4× Edge-Launch 50Ω Gold SMA ports (`J_SMA1..4`): software AT/QMI switches **4G LTE ↔ 5G NR**, while wideband 0.1–6.0 GHz UltraCMOS RF SPDT switches (`PE42422`) dynamically switch SMA ports into **433 MHz LoRa** and **433 MHz OOK/ASK/FSK** |
 | **Active 13.56 MHz NFC** | **NXP `PN532`** (`U_NFC`) + Etched Spiral + `J_NFCEXT` | Active 13.56 MHz NFC Reader/Writer & Card Emulator with EMC LC matching network, **4-turn etched `B.Cu` planar spiral antenna** (with `In1.Cu` magnetic keepout aperture), and 2-pin external NFC coil header |
 | **Active 125 kHz LF RFID** | **`EM4095`** (`U_RFID`) + `L_RF1` + `J_RFIDEXT` | Active 125 kHz Low-Frequency RFID Reader/Writer/Cloner front-end with `1812` resonant coil tank (`L_RF1` + `2.2 nF`) and 2-pin external coil header |
-| **Power Architecture** | **`D_TVS` + `U_PD` + `U_B5` + `U_B38`** | `SMBJ20CA` surge protection, USB-PD 9V–20V negotiation, **5.0V @ 5A** primary synchronous buck (`L_B5`), **3.8V @ 3A** dedicated low-ripple 5G cellular buck (`L_B38`), and **3.3V** system/RF distribution |
+| **Power Architecture** | **`D_TVS` + `U_PD` + `U_B5` + `U_B38` + `U_B33`** | `SMBJ20CA` surge protection, USB-PD 9V–20V negotiation, **5.0V @ 5A** primary synchronous buck (`L_B5`), **3.8V @ 3A** dedicated low-ripple 5G cellular buck (`L_B38`), and **3.3V @ 4A** dedicated system/NVMe/RF buck (`L_B33`) |
 
 ---
 
@@ -50,7 +58,9 @@ The 4× edge-launch 50Ω SMA connectors (`J_SMA1`–`J_SMA4`) combine **modem-le
 - **Atopile Architecture Spec:** [`main.ato`](main.ato) / [`ato.yaml`](ato.yaml)
 - **Custom Footprints Library:** [`footprints.pretty/`](footprints.pretty/)
 - **DRC Verification Report:** [`drc_report.txt`](drc_report.txt) / [`drc_report.json`](drc_report.json)
+- **Automated Rev 2.0 Re-Check Script:** [`verify_rev2_audit.py`](verify_rev2_audit.py) & [`upgrade_rev2.py`](upgrade_rev2.py)
 - **Order-Ready Gerbers, Drill, BOM & Pick-and-Place ZIP:** [`nexus_rk3588_sbc_gerbers.zip`](nexus_rk3588_sbc_gerbers.zip)
 - **Full Engineering Design Guide:** [`DESIGN_GUIDE.md`](DESIGN_GUIDE.md)
+- **Hardware Audit & 7-Phase Bench Test Plan:** [`TEST_AND_AUDIT_PLAN.md`](TEST_AND_AUDIT_PLAN.md)
 
 > **Pre-Fabrication Verification Note:** Component pin-to-signal footprints for the custom RK3588 SoM B2B mezzanine and reference QFN ICs are architectural reference mappings; cross-check against the exact chosen SoM vendor pinout (e.g., Radxa CM5 / Core-3588J) and IC datasheets prior to turnkey PCBA production.

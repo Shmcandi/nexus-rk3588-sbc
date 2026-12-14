@@ -444,6 +444,9 @@ def run_geometric_and_topological_drc(segments, vias, pads, holes, gnd_plane_geo
                 net_j, desc_j, geom_j = items[j]
                 if net_i == net_j or not net_i or not net_j:
                     continue
+                # Honor KiCad NetTie intentional bridge between NFC_ANT_A and NFC_ANT_B at NT_NFC (121.95, 88.6)
+                if {net_i, net_j} == {"NFC_ANT_A", "NFC_ANT_B"} and ("NT_NFC" in desc_i or "NT_NFC" in desc_j or (121.3 <= geom_i.centroid.x <= 123.1 and 88.0 <= geom_i.centroid.y <= 89.2)):
+                    continue
                 dist = geom_i.distance(geom_j)
                 if dist < 1e-4:
                     key = (lyr, min(desc_i, desc_j), max(desc_i, desc_j))

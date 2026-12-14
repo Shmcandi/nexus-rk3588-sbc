@@ -2,7 +2,17 @@
 NEXUS-3588 SBC - parametric 4-layer KiCad 10 board builder + Freerouting autorouter.
 
 Stackup: F.Cu (signal) / In1.Cu (GND plane) / In2.Cu (signal + power) / B.Cu (signal)
-Board  : 140 x 100 mm
+Board  : 146.0 x 100.0 mm
+
+Rev 2.0 Upgrade Pipeline:
+  1. `build_board.py`        -> Base 4-layer placement & Freerouting SES export
+  2. `merge_and_verify.py`   -> S-expression merge, In1.Cu GND plane pour, DRC verification
+  3. `upgrade_rev2.py`       -> Adds 58 Rev 2.0 components (3.3V @ 4A buck, 3x RF crystals,
+                                18x PCIe/USB3 AC-coupling caps, 7x ESD TVS arrays, 12x I2C
+                                pull-ups, NT_NFC spiral return), 0.35mm 50-Ohm RF widening +
+                                GND via stitching, and 35/35 <= 0.15mm diff-pair length matching
+  4. `export_deliverables.py`-> RS-274X Gerbers, Excellon drill, BOM, POS, and turnkey ZIP
+  5. `verify_rev2_audit.py`  -> Automated ERC, DRC, SI/PI, RF, BOM, and Gerber re-check
 
 NOTE: IC pin-to-signal maps (PD, bucks, SX1262, PN532, EM4095, PE42422, AP6275P, M.2 sockets,
       RK3588 SoM B2B) are architecture-level reference assignments. Verify every IC against its

@@ -22,6 +22,7 @@ PCB_PATH = os.path.join(HERE, "nexus_sbc.kicad_pcb")
 GERBERS_DIR = os.path.join(HERE, "gerbers")
 ZIP_PATH = os.path.join(HERE, "nexus_rk3588_sbc_gerbers.zip")
 os.makedirs(GERBERS_DIR, exist_ok=True)
+W, H = 146.0, 100.0
 
 
 def parse_full_board(pcb_path):
