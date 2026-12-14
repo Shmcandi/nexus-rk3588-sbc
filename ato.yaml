@@ -1,0 +1,5 @@
+ato-version: ^0.12.0
+builds:
+  default:
+    entry: main.ato:NexusRK3588SBC
+dependencies: []

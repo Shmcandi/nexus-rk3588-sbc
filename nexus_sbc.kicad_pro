@@ -1,0 +1,54 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.1,
+        "copper_line_width": 0.15,
+        "copper_text_size_h": 1.0,
+        "copper_text_size_v": 1.0,
+        "copper_text_thickness": 0.15
+      },
+      "rules": {
+        "min_clearance": 0.127,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.127,
+        "min_via_annular_width": 0.125,
+        "min_via_diameter": 0.45
+      }
+    },
+    "layer_presets": []
+  },
+  "meta": {
+    "filename": "nexus_sbc.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      },
+      {
+        "name": "Power",
+        "clearance": 0.2,
+        "track_width": 0.6,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "RF50",
+        "clearance": 0.2,
+        "track_width": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  }
+}
