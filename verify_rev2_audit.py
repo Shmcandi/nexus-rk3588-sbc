@@ -73,7 +73,7 @@ def main():
         "3.3V @ 4A Buck": ["U_B33", "L_B33", "C_B33B", "R_F331", "R_F332", "C_O33A", "C_O33B"],
         "RF Crystals & SX1262 DC-DC": ["Y_LORA", "C_LX1", "C_LX2", "L_LDCC", "C_LPA1", "C_LPA2", "R_LDIO2", "Y_CC", "C_CX1", "C_CX2", "Y_NFC", "C_NX1", "C_NX2"],
         "PCIe/USB3 AC-Coupling Caps": ["C_NV0P", "C_NV0N", "C_NV1P", "C_NV1N", "C_NV2P", "C_NV2N", "C_NV3P", "C_NV3N", "C_CMTXP", "C_CMTXN", "C_P1TXP", "C_P1TXN", "C_WFTXP", "C_WFTXN", "C_U1TXP", "C_U1TXN", "C_U2TXP", "C_U2TXN"],
-        "ESD TVS Arrays": ["D_ESD_USBC", "D_ESD_USB1", "D_ESD_USB2", "D_ESD_HDMI1", "D_ESD_HDMI2", "D_ESD_SD", "D_ESD_SIM"],
+        "ESD TVS Arrays": ["D_ESD_USBC", "D_ESD_USB1", "D_ESD_USB2", "D_ESD_HDMI1", "D_ESD_HDMI2", "D_ESD_SD"],
         "I2C 4.7k Pull-Ups": ["R_PU_NFCSCL", "R_PU_NFCSDA", "R_PU_CAMSCL", "R_PU_CAMSDA", "R_PU_HDMISCL", "R_PU_HDMISDA", "R_PU_NVMSCL", "R_PU_NVMSDA", "R_PU_CMPSCL", "R_PU_CMPSDA", "R_PU_P1SCL", "R_PU_P1SDA"],
         "NFC Spiral Return NetTie": ["NT_NFC"],
     }

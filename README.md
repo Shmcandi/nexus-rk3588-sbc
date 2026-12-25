@@ -3,10 +3,10 @@
 [![KiCad 10](https://img.shields.io/badge/KiCad-10.0-blue.svg)](https://kicad.org)
 [![Revision](https://img.shields.io/badge/Hardware-Rev%202.0-purple.svg)]()
 [![Stackup](https://img.shields.io/badge/Stackup-4--Layer%20ENIG-teal.svg)]()
-[![Routing](https://img.shields.io/badge/Routing-100%25%20(257%20Nets)-brightgreen.svg)]()
+[![Routing](https://img.shields.io/badge/Routing-100%25%20(253%20Nets)-brightgreen.svg)]()
 [![DRC](https://img.shields.io/badge/DRC%2FERC-0%20Errors%20%7C%2035%2F35%20Diff--Pairs-success.svg)]()
 
-**NEXUS-3588 (Rev 2.0)** is a custom 4-layer Single-Board Computer (`146.0 mm × 100.0 mm`, 133 components, 993 copper pads, 257 nets) built around a **2.4 GHz Octa-Core Rockchip RK3588 + 12GB Dual-Channel LPDDR5** compute core, integrating high-speed PCIe 3.0 / camera expansion, **80-pin dual GPIO headers**, **Wi-Fi 6E + Bluetooth 5.3**, **dual active 13.56 MHz NFC + 125 kHz LF RFID**, and a **4-port SMA RF bulkhead subsystem** routed from an **M.2 Key-B 5G NR / 4G LTE WWAN modem** with hardware wideband RF switching into **433 MHz ISM (`SX1262` LoRa + `CC1101` Sub-GHz OOK/FSK)**.
+**NEXUS-3588 (Rev 2.1)** is a custom 4-layer Single-Board Computer (`146.0 mm × 100.0 mm`, 131 components, 977 copper pads, 253 nets) built around a **2.4 GHz Octa-Core Rockchip RK3588 + 12GB Dual-Channel LPDDR5** compute core, integrating high-speed PCIe 3.0 / camera expansion, **80-pin dual GPIO headers**, **Wi-Fi 6E + Bluetooth 5.3**, **dual active 13.56 MHz NFC + 125 kHz LF RFID**, and a **4-port SMA RF bulkhead subsystem** routed from an **M.2 Key-B 5G NR / 4G LTE WWAN modem** with hardware wideband RF switching into **433 MHz ISM (`SX1262` LoRa + `CC1101` Sub-GHz OOK/FSK)**.
 
 ### ✨ Rev 2.0 Production Hardware Upgrades (All Verified 0 ERC / 0 DRC)
 - **Dedicated 3.3V @ 4A Synchronous Buck (`U_B33`, `L_B33`, `C_B33B`, `R_F331/2`, `C_O33A/B`):** Powers `V3P3` directly from `V5` with full high-current headroom for NVMe SSDs, `AP6275P` Wi-Fi 6E, and 433 MHz RF transceivers.
@@ -14,7 +14,7 @@
 - **18× Inline High-Speed AC-Coupling Capacitors:** `220 nF` series caps on all PCIe TX lanes (`NVME_TX0..3`, `CAMP_TX`, `P1_TX`, `WIFI_TX`) and `100 nF` series caps on USB 3.0 SuperSpeed TX (`USB1_SSTX`, `USB2_SSTX`).
 - **35 / 35 Length-Matched Differential Pairs:** All 35 PCIe 3.0, HDMI 2.1, USB 3.0/2.0, and MIPI CSI-2 pairs serpentine-tuned to **`<= 0.15 mm`** intra-pair skew (worst-case **`0.109 mm`**).
 - **50Ω Controlled-Impedance RF Microstrips:** All 36 `F.Cu` RF feedlines (`ANT0..3`, `SMA1..4`, `WIFI_ANT0/1`) widened to exact **`0.35 mm`** (50Ω on JLCPCB `JLC04161H-7628`) with 13 coplanar `GND` stitching vias.
-- **7× ESD TVS Protection Arrays + 12× I2C 4.7 kΩ Pull-Ups + NFC Spiral Return (`NT_NFC`):** Full IEC 61000-4-2 ESD protection on USB-C, USB 3.0 ×2, HDMI 2.1, microSD, and Nano-SIM; pull-ups on all 6 I2C buses; `B.Cu` `NetTie-2` closing the 4-turn NFC planar spiral antenna.
+- **6× ESD TVS Protection Arrays + 12× I2C 4.7 kΩ Pull-Ups + NFC Spiral Return (`NT_NFC`):** Full IEC 61000-4-2 ESD protection on USB-C, USB 3.0 ×2, HDMI 2.1, and microSD; pull-ups on all 6 I2C buses; `B.Cu` `NetTie-2` closing the 4-turn NFC planar spiral antenna.
 
 ---
 
@@ -26,7 +26,7 @@
 | **GPIO Expansion** | **80 Pins Total** (`J_GPIO1` + `J_GPIO2`) | `J_GPIO1`: 40-pin Raspberry Pi HAT-compatible header; `J_GPIO2`: 40-pin Aux GPIO / SPI / I2C / UART / PWM / CAN / ADC header |
 | **PCIe & Camera Headers** | **`J_M2M` + `J_PCIE1` + `J_CAMPCIE` + `J_CSI`** | **M.2 Key-M 2242** (PCIe 3.0 x4 NVMe/AI) + **16-pin General PCIe x1 FFC** + **16-pin Dedicated Camera PCIe x1 FFC** (GMSL2/Capture) + **22-pin 4-Lane MIPI CSI-2 Camera FFC** |
 | **USB-C, HDMI & USB 3.0** | **`J_USBC` + `J_HDMI` + `J_USB1` + `J_USB2`** | **USB-C PD 3.0 Sink** (9V–20V up to 36W via `HUSB238` + USB OTG flashing), **Full-Size HDMI 2.1** (8K60/4K120), **2× USB 3.0 SuperSpeed Type-A** (5 Gbps) |
-| **Removable Storage & SIM** | **`J_SD` + `J_SIM`** | Push-Push **microSD UHS-I** boot/storage slot + Hinged **Nano-SIM** socket wired directly to M.2 Key-B UIM bus |
+| **Removable Storage** | **`J_SD`** | Push-Push **microSD UHS-I** boot/storage slot |
 | **Wi-Fi 6E & Bluetooth** | **Ampak `AP6275P`** (`U_WIFI` + `J_WANT0/1`) | Soldered Tri-Band **Wi-Fi 6E** (2.4 / 5 / 6 GHz 802.11ax 2×2 MIMO over PCIe) + **Bluetooth 5.3** (UART + control) + 2× Hirose `U.FL` antenna ports |
 | **4× SMA Switchable Cellular / 433 MHz Matrix** | **M.2 Key-B (`J_M2B`) + `PE42422` (`U_SW3/4`) + `SX1262` (`U_LORA`) + `CC1101` (`U_CC`)** | 4× Edge-Launch 50Ω Gold SMA ports (`J_SMA1..4`): software AT/QMI switches **4G LTE ↔ 5G NR**, while wideband 0.1–6.0 GHz UltraCMOS RF SPDT switches (`PE42422`) dynamically switch SMA ports into **433 MHz LoRa** and **433 MHz OOK/ASK/FSK** |
 | **Active 13.56 MHz NFC** | **NXP `PN532`** (`U_NFC`) + Etched Spiral + `J_NFCEXT` | Active 13.56 MHz NFC Reader/Writer & Card Emulator with EMC LC matching network, **4-turn etched `B.Cu` planar spiral antenna** (with `In1.Cu` magnetic keepout aperture), and 2-pin external NFC coil header |

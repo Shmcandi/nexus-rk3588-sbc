@@ -2,10 +2,10 @@
 NEXUS-3588 Multi-RF SBC - 4-Layer DRC & Connectivity Verification
 ======================================================================
 Board Dimensions      : 146.0 mm x 100.0 mm (4-Layer FR4, 1.6 mm)
-Total Nets Verified   : 257
-Total Copper Pads     : 993
-Routed Track Segments : 4571
-Through-Vias          : 704
+Total Nets Verified   : 253
+Total Copper Pads     : 977
+Routed Track Segments : 4463
+Through-Vias          : 686
 ----------------------------------------------------------------------
 Unconnected Nets/Pads : 0
 Copper Short Circuits : 0

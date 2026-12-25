@@ -11,10 +11,10 @@
     "B.Cu"
   ],
   "stats": {
-    "nets_total": 257,
-    "pads_total": 993,
-    "track_segments": 4571,
-    "vias": 704
+    "nets_total": 253,
+    "pads_total": 977,
+    "track_segments": 4463,
+    "vias": 686
   },
   "unconnected_items": [],
   "shorts": [],
